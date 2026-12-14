@@ -1,0 +1,69 @@
+o Cum sa structures un gest (Solutis 3)
+Pentru a obinte o harta a pozitiilor, imi trebuit o structura de date utilizabila in acest scop.
+Un element din aceasta structura ar trebui sa contina:
+  - pose_id: string           # numele gestului
+  - active: True | False      # daca positia este activa sau nu
+  - tracking_point: Point     # de multe ori ne vor interesa niste coordonate cand gasim
+                              # o pozitie
+ 
+Folosim sau nu campul "detected"? Intrebarea ar fi daca sa returnam si gesturi nedetectate.
+Ma gandesc ca pentru eficienta, am putea sa returnam doar gesturile existente. Dar cum detectam
+apasarea si lasarea unui buton?
+  Solutie 1:
+    Cand gestul apare in harta gesturilor -> buton apasat
+    Cand gestul nu mai apare in harta gesturilor -> buton lasat
+
+  Solutie 2:
+    Cand gestul apare in harta gesturilor cu active=True -> buton apasat
+    Cand gestul apare in harta gesturilor cu active=False -> buton lasat
+
+  Solutia 3:
+    Apar doar gesturile detectate in harta: gest apare -> buton apast, gest nu -> buton lasat.
+    Se foloseste un landmark de control iar in lipsa lui se returneaza o variabila cu None.
+    In felul acesta, problemele de detectare nu vor influenta input-urile
+
+Analizare solutii:
+  Solutia 1:
+    Mai eficienta ca procesare, dar daca detectorul greseste un frame, butonul va fi
+    lasat gresit
+
+  Solutia 2:
+    Descrie clar ce este folosit, dar daca detectorul greseste gestul tot va aparea ca
+    inactiv -> butonul este lasat 
+
+Castigator => Solutia 3
+
+o Cum voi structura retinerea si utilizarea gesturilor (Soltia 2)
+Cand un gest este detectat, el este adaugat intr-o lista. Apoi pentru fiecare gest din lista
+se proceseaza pentru a-l transforma in input-ul dorit. Intrebarea este daca vrem o list sau
+un dictionar?
+  Soltuia 1:
+    Folosim un dictionar si gasim usor fiecare gest dupa id-ul sau, daca exista
+
+  Solutia 2:
+    Folosim o lista si iteram prin ea.
+
+In ce ordine se detecteaza gesturile? In mod clar vom avea nevoie de o ordine a gesturilor,
+indiferent daca folosim lista sau dictionar. Acesta ordine ar fi usor de luat din fisierul de
+config, caz in care daca folosim lista si luam gest cu gest, ordinea in care vor fi detectate
+va fi cea din fisierul de config. Folosing fisierul de config si o lista, putem avea elementele
+din fata listei ca elemente prioritare. In acest caz nu are sens sa folosim un dictionar deoarece
+o lista este mai usor iterabile.
+  
+Castigator => Solutia 2
+
+o Cum gestionam evaluarea unui gest? (Solutia 2)
+Folosim o clasa abstracta ce poate primi fie toata lista de landmark-uri sau doar cele necesare.
+  Solutia 1:
+    Trimitem doar datele necesare.
+    Acest lucru ar fi mai greu de extins daca este nevoie de mai multe puncte.
+
+  Solutia 2:
+    Trimitem toata lista de landmark-uri.
+    Este usor ca fiecare implementare as foloseasca ce are nevoie.
+    Nu exista un cost de performanta a folosi o lista de landmark-uri ca parametrii in loc de
+    doar acele landmark-uri folosite deoarece parametrii se transmit prin referinta. Singurul
+    cost de eficienta ar veni daca s-a face slicing la lista, ceea ce creeaza o lista noua, dar
+    acest lucru nu va fi necesar in viitorul previzibil.
+
+Castigator => Solutia 2

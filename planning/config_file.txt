@@ -1,0 +1,18 @@
+De tinut cont:
+  - detectarea de landmark-uri returneaza ce mana e si coordonatele de pixeli
+  - vreau sa pot seta usor sa folosesc fie gesturi cu mana stanga sau cu mana dreata
+  - vreau sa pot folosi atat joystick cat si mouse, poate chiar in paralel
+
+Ma gandesc ca vreau sa obtin o lista de gesturi din lista de landmark-uri. In acest moment
+trimit landmark-urile de la maini diferite pe rand => obtin o lista de gesturi pentru mana
+stanga si una de gesturi pentru mana dreapta.
+
+Pana aici suna bine, caci pot apoi sa folosesc config-ul pentru a asigna inputu-urile la device-ul
+corespounzator.
+
+Acest lucru inseamna ca vreau o lista de gesturi definite in config pe care sa o verific pentru
+landmark-urile mele. Pot lua toate gesturile intr-o singura lista si sa le rulez pe toate
+landmark-utile. Apoi sa asignez diferite gesturi pentru diferite input-uri de device.
+
+In acest caz ar fi poate mai util sa definesc gesturile intr-o lista, apoi sa le corelez dupa
+nume cu device-ul si input-ul dorit. 

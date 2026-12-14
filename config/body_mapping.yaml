@@ -1,0 +1,127 @@
+detectors:
+    - type: 'pinch_pose'
+      name: 'index_thumb_pinch_left'
+      hand: 'left'
+      landmarks: [8, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [8, 4]
+
+    - type: 'pinch_pose'
+      name: 'middle_thumb_pinch_left'
+      hand: 'left'
+      landmarks: [12, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [12, 4]
+
+    - type: 'pinch_pose'
+      name: 'ring_thumb_pinch_left'
+      hand: 'left'
+      landmarks: [16, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [16, 4]
+
+    - type: 'pinch_pose'
+      name: 'pinky_thumb_pinch_left'
+      hand: 'left'
+      landmarks: [20, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [20, 4]
+
+    - type: 'angle_detector'
+      name: 'index_curl_left'
+      hand: 'left'
+      landmarks: [8, 6, 5]
+      activation_angle: 80
+      deactivation_angle: 100
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [8, 5]
+
+    - type: 'relative_point_pose'
+      name: 'middle_wrist_stick_left'
+      hand: 'left'
+      landmarks: [12, 9]
+      radius: 80
+      center_dead_zone: 50
+
+
+
+    - type: 'pinch_pose'
+      name: 'index_thumb_pinch_right'
+      hand: 'right'
+      landmarks: [8, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [8, 4]
+
+    - type: 'pinch_pose'
+      name: 'middle_thumb_pinch_right'
+      hand: 'right'
+      landmarks: [12, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [12, 4]
+
+    - type: 'pinch_pose'
+      name: 'ring_thumb_pinch_right'
+      hand: 'right'
+      landmarks: [16, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [16, 4]
+
+    - type: 'pinch_pose'
+      name: 'pinky_thumb_pinch_right'
+      hand: 'right'
+      landmarks: [20, 4]
+      activation: 20
+      deactivation: 40
+      tracking_strategy:
+        type: "middle_point"
+        landmarks: [20, 4]
+
+    - type: 'relative_point_pose'
+      name: 'middle_wrist_stick_right'
+      hand: 'right'
+      landmarks: [12, 9]
+      radius: 80
+      center_dead_zone: 50
+
+
+
+devices:
+  - name: "left_hand_joystick"
+    device_type: "joystick"
+    mappings:
+      'index_thumb_pinch_left': 'press_south'
+      'middle_thumb_pinch_left': 'press_east'
+      'ring_thumb_pinch_left': 'press_north'
+      'pinky_thumb_pinch_left': 'press_west'
+      'middle_wrist_stick_left': 'left_joystick'
+
+  - name: "right_hand_joystick"
+    device_type: "joystick"
+    mappings:
+      'index_thumb_pinch_right': 'press_south'
+      'middle_thumb_pinch_right': 'press_east'
+      'ring_thumb_pinch_right': 'press_north'
+      'pinky_thumb_pinch_right': 'press_west'
+      'middle_wrist_stick_right': 'left_joystick'

@@ -1,6 +1,7 @@
 
 ## Prerequisites & Permissions (Linux)
 
+This project uses the desktop's camera in order to take images and analyze them for hand landmarks.
 This project uses Python's `evdev` library to emit virtual input events, which requires write permission to `/dev/uinput`.
 
 1. **Add your user to the `uinput` group** (create the group first if it does not already exist):
@@ -21,3 +22,9 @@ This project uses Python's `evdev` library to emit virtual input events, which r
    This grants read and write access to members of the `uinput` group while excluding execute permissions and revoking access from other users.
 
 > **Note:** On many Linux distributions, manual `chgrp`/`chmod` changes to `/dev/uinput` reset after a reboot. You may want to re-run steps 2 and 3 after restarting, or configure a `udev` rule to persist them.
+
+## Dependencies used
+The main packages used (displayed as 'pip install' entries):
+- pip install evdev
+- pip install mediapipe
+- pip install opencv-python

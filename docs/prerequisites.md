@@ -1,3 +1,6 @@
+##### Fast links
+- [Back to README](README.md)
+- [Gesture configuration](/docs/gesture_to_joystick_configuration.md)
 
 ## Prerequisites & Permissions (Linux)
 

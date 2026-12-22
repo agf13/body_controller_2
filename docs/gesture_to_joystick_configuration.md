@@ -2,28 +2,8 @@
 
 Configure hand gestures detected from video landmarks and map them to virtual joystick inputs. Currently, only **joystick** output devices are supported; mouse and keyboard mappings are planned for future releases.
 
-## Prerequisites & Permissions (Linux)
-
-This project uses Python's `evdev` library to emit virtual input events, which requires write permission to `/dev/uinput`.
-
-1. **Add your user to the `uinput` group** (create the group first if it does not already exist):
-   ```bash
-   sudo usermod -aG uinput $USER
-   ```
-   *(You may need to log out and back in for group membership changes to take effect.)*
-
-2. **Assign `/dev/uinput` to the `uinput` group:**
-   ```bash
-   sudo chgrp uinput /dev/uinput
-   ```
-
-3. **Grant read/write permissions to the group:**
-   ```bash
-   sudo chmod 660 /dev/uinput
-   ```
-   This grants read and write access to members of the `uinput` group while excluding execute permissions and revoking access from other users.
-
-> **Note:** On many Linux distributions, manual `chgrp`/`chmod` changes to `/dev/uinput` reset after a reboot. You may want to re-run steps 2 and 3 after restarting, or configure a `udev` rule to persist them.
+## Prerequisites
+[Prerequisites assumed before running](/docs/prerequisites.md)
 
 ## Hand Tracking Behavior
 
@@ -156,9 +136,3 @@ devices:
 ## Joystick "rough" legend
 <img width="1536" height="1024" alt="joystick_legend" src="https://github.com/user-attachments/assets/e186c5b5-00a2-4638-8047-cf655e242bbd" />
 
-
-## Roadmap
-
-* Origin-bounded normalization (`[-1, +1]`) for tracking strategies and implementation of `fixed_point` and `landmark_point`.
-* Analog trigger output (`left_analog_trigger`, `right_analog_trigger`).
-* Mouse and keyboard mapping targets.

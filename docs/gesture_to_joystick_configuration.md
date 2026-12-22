@@ -30,6 +30,10 @@ This project uses Python's `evdev` library to emit virtual input events, which r
 * **Two-hand limit:** Up to two hands are processed per frame.
 * **Screen-position labeling:** Handedness is assigned by horizontal screen position rather than classifier labels—the hand on the left is always `left`, and the hand on the right is always `right`. This avoids transient MediaPipe handedness flips that corrupt gesture state.
 
+## Landmark legend (needed for the config presented below)
+<img width="1056" height="486" alt="hand_landmarks_legend" src="https://github.com/user-attachments/assets/9817dcc9-c123-4ac3-a78f-e95f515c56fe" />
+
+
 ## Configuration Workflow
 
 Configuration has two stages:
@@ -148,6 +152,10 @@ devices:
 | `right_joystick` | Axis / stick movement | Supported |
 | `left_analog_trigger` | Analog trigger | Not yet supported |
 | `right_analog_trigger` | Analog trigger | Not yet supported |
+
+## Joystick "rough" legend
+<img width="1536" height="1024" alt="joystick_legend" src="https://github.com/user-attachments/assets/e186c5b5-00a2-4638-8047-cf655e242bbd" />
+
 
 ## Roadmap
 

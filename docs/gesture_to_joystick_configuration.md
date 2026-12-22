@@ -1,5 +1,5 @@
 ##### Fast links
-- [Back to README](README.md)
+- [Back to README](../README.md)
 - [Prerequisites assumed before running](/docs/prerequisites.md)
 
 # Gesture-to-Joystick Configuration

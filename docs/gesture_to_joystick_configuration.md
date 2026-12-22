@@ -1,3 +1,7 @@
+##### Fast links
+- [Back to README](README.md)
+- [Prerequisites assumed before running](/docs/prerequisites.md)
+
 # Gesture-to-Joystick Configuration
 
 Configure hand gestures detected from video landmarks and map them to virtual joystick inputs. Currently, only **joystick** output devices are supported; mouse and keyboard mappings are planned for future releases.

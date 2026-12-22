@@ -1,12 +1,18 @@
-This project assumes linux.
-You need write permissions for the user running "make run" to /dev/uinput.
+# Control devices with the body
 
-You need to configure config/body_mapping.yaml.
-A list of all possible detectors will be available soon.
-You need to map detector nams to action names.
+This projects allows control of different devices through gestures. Currently the only device implemented is the joystick. Future updates will add mouse and keyboard.
 
-Currently the joystick actions available are:
-  press_south, press_east, press_north, press_west, press_left_bumper, press_right_bumper, press_left_trigger, press_right_trigger, left_analog_trigger, right_analog_trigger, press_left_stick, press_right_stick, press_select, press_start, press_mode, press_dpad_up, press_dpad_down, press_dpad_left, press_dpad_right, left_joystick, right_joystick
+The project uses a configuration file to easily map gestures to desired input.
 
-  <img width="1056" height="486" alt="hand_landmarks_legend" src="https://github.com/user-attachments/assets/dea0a673-14e9-49bd-be83-294fbd8f757c" />
-<img width="1536" height="1024" alt="joystick_legend" src="https://github.com/user-attachments/assets/372b116c-cc1c-4f5b-84bf-f0979192194e" />
+In order to run the project, please read the prerequiesites and the configuration rules.
+
+## Prerequisites and gesture configurations
+- [Prerequisites assumed before running](/docs/prerequisites.md)
+- [Gesture configuration](/docs/gesture_to_joystick_configuration.md)
+
+
+## Roadmap
+
+* Origin-bounded normalization (`[-1, +1]`) for tracking strategies and implementation of `fixed_point` and `landmark_point` (joystick).
+* Analog trigger output (`left_analog_trigger`, `right_analog_trigger`) (joystick).
+* Mouse and keyboard mapping targets.

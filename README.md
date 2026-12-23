@@ -11,7 +11,7 @@ In order to run the project, please read the prerequiesites and the configuratio
 - [Gesture configuration](/docs/gesture_to_joystick_configuration.md)
 
 ## Preview
-https://github.com/user-attachments/assets/db1ba9d0-c6bb-4703-9a4e-98fa3f153354
+https://github.com/user-attachments/assets/d3145cec-fdc0-48b2-9978-b7a4f5ebeaa3
 
 
 ## Roadmap
